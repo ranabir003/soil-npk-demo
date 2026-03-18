@@ -97,6 +97,35 @@ before the terminal prompt.
 
 ---
 
+### If you see an error like this 
+``` 
+.venv\Scripts\activate : File C:\ResearchProjects\soil-npk-demo\.venv\Scripts\Activate.ps1 cannot be loaded because running scripts is 
+disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ .venv\Scripts\activate
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess 
+
+```
+** This is because of PowerShell security policy issue. Run in terminal
+
+Step-1 Allow local scripts
+```
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+When asked: 
+``` 
+[Y] YES 
+```
+type 
+``` 
+Y 
+```
+Step-2 Activate the environment again
+``` 
+.venv\Scripts\Activate.ps1
+```
 ### Step 5 — Install packages
 
 Example:
@@ -116,6 +145,24 @@ pip freeze > python/requirements.txt
 This records Python packages used in the project.
 
 ---
+
+### Restore python environment on another machine
+1. create a new virtual environment
+
+``` 
+python -m venv .venv
+```
+2. Activate it
+
+```
+.venv\Scripts\activate
+```
+3. install exact package versions
+
+```
+pip install -r python/requirements.text
+```
+
 
 # R Environment (renv) — RStudio
 
